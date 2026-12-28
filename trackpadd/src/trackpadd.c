@@ -62,6 +62,9 @@ int new_device() {
 
     // Clone the enabled event types and codes of the device
     clone_enabled_event_types_and_codes(input, fd);
+    // Clone the properties (without INPUT_PROP_BUTTONPAD, libinput does not
+    // treat the device as a clickpad)
+    clone_input_properties(input, fd);
 
     // Setup the device
     struct uinput_setup uisetup = {0};
@@ -71,6 +74,10 @@ int new_device() {
     uisetup.id.vendor = 0x1234;
     uisetup.id.product = 0x5678;
     uisetup.id.version = 1;
+    // Use the ID of the real device so that the libinput quirks for it match
+    if (ioctl(input, EVIOCGID, &uisetup.id) < 0) {
+        perror("ioctl: EVIOCGID");
+    }
 
     if (ioctl(fd, UI_DEV_SETUP, &uisetup) < 0) {
         perror("Failed to setup the virtual device");
