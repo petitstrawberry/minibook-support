@@ -78,3 +78,21 @@ void clone_enabled_event_types_and_codes(int fd, int fd_clone) {
         }
     }
 }
+
+// Clone the input properties (INPUT_PROP_*) of the device
+void clone_input_properties(int fd, int fd_clone) {
+    u_int8_t props[INPUT_PROP_MAX / 8 + 1];
+    memset(props, 0, sizeof(props));
+    if (ioctl(fd, EVIOCGPROP(sizeof(props)), props) < 0) {
+        perror("ioctl: EVIOCGPROP");
+        return;
+    }
+    for (int prop = 0; prop < INPUT_PROP_MAX; prop++) {
+        if (is_enabled_bit(props, prop)) {
+            debug_printf("property: %d\n", prop);
+            if (ioctl(fd_clone, UI_SET_PROPBIT, prop) < 0) {
+                perror("ioctl: UI_SET_PROPBIT");
+            }
+        }
+    }
+}
