@@ -90,6 +90,9 @@ tabletmoded calculates the open/close angle of the screen based on the values of
 
 This mechanism can be abused by keyloggers, etc., but of course we do not do any such processing, and you can check the source code if necessary.
 
+## Related article
+
+- [MiniBook (J4125版) のファンを低温下で停止させる](https://ichigo.dev/posts/2024-10-28/) (Japanese)
 
 ## License
 
