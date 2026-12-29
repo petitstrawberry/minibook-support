@@ -21,7 +21,7 @@
     "/dev/input/by-path/"                                                      \
     "pci-0000:00:15.3-platform-i2c_designware.3-event-mouse"
 
-#define VERSION "trackpadd 1.4.0"
+#define VERSION "trackpadd 1.4.1"
 
 server_t *server_addr = NULL;
 
